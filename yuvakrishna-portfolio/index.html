@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuvakrishna M — Software, AI/ML &amp; 3D Engineering Portfolio</title>
+  <meta name="description" content="Official engineering portfolio of Yuvakrishna M — B.E. CSE at Peri Institute of Technology, Chennai. AI/ML, Full-Stack Systems, Cybersecurity, Hardware/IoT, and 3D Engineering." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">YM</span>
+        <span class="brand-name">YUVAKRISHNA M</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#solutions">3D Objects</a>
+        <a href="#setups">Setups</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Capabilities</a>
+        <a href="#hardware">Coursework</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="print-btn" class="btn btn-sm btn-glass" type="button" title="Print or save portfolio as PDF">Export PDF</button>
+        <a href="#contact" class="btn btn-sm btn-silver">Get in Touch</a>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#solutions">3D Objects</a>
+      <a href="#setups">Setups</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Capabilities</a>
+      <a href="#hardware">Coursework</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero with Floating 3D Drone & Interactive 3D Lab -->
+    <section id="home" class="hero section angled-bottom">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="profile-identity glass-panel">
+            <div class="avatar-ring">
+              <img id="profile-avatar" src="assets/profile.jpg" alt="Yuvakrishna M portrait" />
+            </div>
+            <div class="identity-meta">
+              <div class="badge-inline">
+                <span class="silver-dot"></span>
+                B.E. Computer Science &amp; Engineering · Chennai
+              </div>
+              <div class="identity-name">Yuvakrishna M <span class="identity-cgpa">· CGPA 7.8</span></div>
+              <label class="avatar-upload-btn" title="Preview your own photo locally as profile picture">
+                Use Custom Photo
+                <input id="avatar-input" type="file" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <h1 class="chrome-heading">
+            Bringing Engineering Ideas to Life in <span class="silver-soft">AI, Security &amp; 3D</span>.
+          </h1>
+
+          <p class="hero-lead">
+            I am <strong>Yuvakrishna M</strong>, a 3rd-year CSE builder at
+            <strong>Peri Institute of Technology</strong>. I engineer practical systems across
+            autonomous AI/Computer Vision, Full-Stack architectures, Cybersecurity diagnostics, Hardware/IoT, and interactive 3D models.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-silver">Explore Projects</a>
+            <a href="https://github.com/yuvxkrishnx" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub · @yuvxkrishnx</a>
+            <a href="https://www.linkedin.com/in/m-yuvakrishna-148952326" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn</a>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-item glossy-card">
+              <span class="metric-value">7.8</span>
+              <span class="metric-label">CGPA · III CSE C</span>
+            </div>
+            <div class="metric-item glossy-card">
+              <span class="metric-value">12+</span>
+              <span class="metric-label">Engineered Builds</span>
+            </div>
+            <div class="metric-item glossy-card">
+              <span class="metric-value">5+</span>
+              <span class="metric-label">IEEE &amp; Tech Papers</span>
+            </div>
+            <div class="metric-item glossy-card">
+              <span class="metric-value">1+ Yr</span>
+              <span class="metric-label">Hardware &amp; IoT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage glass-panel tilt-card" aria-label="Interactive 3D Object Showcase">
+          <div class="stage-header">
+            <span class="stage-label">3D OBJECT STUDIO</span>
+            <div class="mode-pills" role="tablist" aria-label="3D Visualization Model">
+              <button class="mode-btn active" data-model="drone" type="button">3D Drone</button>
+              <button class="mode-btn" data-model="icosahedron" type="button">Polyhedron</button>
+              <button class="mode-btn" data-model="torus" type="button">Torus Knot</button>
+              <button class="mode-btn" data-model="terrain" type="button">3D Mesh</button>
+            </div>
+          </div>
+          <canvas id="hero-3d" width="540" height="420"></canvas>
+          <div class="stage-footer">
+            <div>
+              <span class="meta-k">ACTIVE 3D MODEL</span>
+              <span id="active-model-label" class="meta-v">Autonomous Rescue Quadcopter</span>
+            </div>
+            <div>
+              <span class="meta-k">INTERACTION</span>
+              <span class="meta-v">Drag to Orbit · Hover Parallax</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Engineering Pillars (Reference Style) -->
+      <div class="container pillars-strip">
+        <div class="strip-title">CORE ENGINEERING DISCIPLINES</div>
+        <div class="quad-grid">
+          <article class="quad-item glass-panel">
+            <div class="circle-icon">3D</div>
+            <h4>3D Modelling &amp; WebGL</h4>
+            <p>Three.js worlds, 3D campus spatial mapping, photogrammetry &amp; interactive CAD meshes.</p>
+          </article>
+          <article class="quad-item glass-panel">
+            <div class="circle-icon">AI</div>
+            <h4>AI &amp; Computer Vision</h4>
+            <p>MediaPipe WebSocket tracking, XGBoost predictive analytics, OCR &amp; deep audio models.</p>
+          </article>
+          <article class="quad-item glass-panel">
+            <div class="circle-icon">SEC</div>
+            <h4>Cybersecurity &amp; Web</h4>
+            <p>Flask security dashboards, SSL/port auditing, JWT full-stack platforms &amp; scanners.</p>
+          </article>
+          <article class="quad-item glass-panel">
+            <div class="circle-icon">IOT</div>
+            <h4>Hardware &amp; Edge IoT</h4>
+            <p>ESP32-C3 prototyping, TinyML on RISC-V, custom PC builds &amp; Linux administration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Solutions: Half-Wireframe / Half-Solid Split 3D Object -->
+    <section id="solutions" class="section split-band">
+      <div class="container split-grid">
+        <div class="split-copy">
+          <span class="eyebrow">01 · DYNAMIC 3D SOLUTIONS</span>
+          <h2>From CAD Wireframe Concept to Production Hardware &amp; Software</h2>
+          <p class="section-lead">
+            Every system I build connects architectural precision with working execution—bridging low-level geometry,
+            real-time telemetry, and clean glossy user interfaces.
+          </p>
+          <ul class="check-list">
+            <li>End-to-end engineering from 3D wireframe modeling to full-stack deployment</li>
+            <li>Real-time MediaPipe, FastAPI, Flask, and Node.js backend pipelines</li>
+            <li>Automated cybersecurity scanning, TLS analysis, and defensive dashboards</li>
+            <li>IEEE-documented architectures, technical reports, and team leadership</li>
+          </ul>
+          <div class="split-slider-wrap">
+            <label for="cad-split-range">Sweep Wireframe / Solid CAD Split</label>
+            <input id="cad-split-range" type="range" min="10" max="90" value="50" />
+          </div>
+        </div>
+
+        <div class="glass-panel cad-stage">
+          <div class="stage-header">
+            <span class="stage-label">WIREFRAME ⇄ SOLID 3D ASSEMBLY</span>
+            <span class="stage-hint">Drag slider or hover across model</span>
+          </div>
+          <canvas id="split-cad-3d" width="540" height="390"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exploded 3D Assembly & Why Work With Me -->
+    <section id="partner" class="section angled-band">
+      <div class="container split-grid reverse-mobile">
+        <div class="glass-panel cad-stage">
+          <div class="stage-header">
+            <span class="stage-label">EXPLODED 3D HARDWARE &amp; BLUEPRINT</span>
+            <div class="explode-controls">
+              <label for="explode-range">Explode</label>
+              <input id="explode-range" type="range" min="0" max="100" value="55" />
+            </div>
+          </div>
+          <canvas id="exploded-cad-3d" width="540" height="400"></canvas>
+        </div>
+
+        <div class="partner-copy">
+          <span class="eyebrow">02 · YOUR ENGINEERING PARTNER</span>
+          <h2>Full-Spectrum Builder Across Software, AI &amp; Physical Systems</h2>
+          <div class="partner-grid">
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">01</span>
+              <div>
+                <h4>AI &amp; Vision Pipelines</h4>
+                <p>HandVision tracking, PredictX failure analytics &amp; COLMAP 3D reconstruction.</p>
+              </div>
+            </div>
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">02</span>
+              <div>
+                <h4>3D Spatial &amp; Game Dev</h4>
+                <p>3D Campus Mapping Lead, Three.js Battle Royale &amp; Unity prototyping.</p>
+              </div>
+            </div>
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">03</span>
+              <div>
+                <h4>Defensive Security</h4>
+                <p>SmartShield suite, Python Vulnerability Scanner &amp; Cryptography.</p>
+              </div>
+            </div>
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">04</span>
+              <div>
+                <h4>Hardware &amp; Edge AI</h4>
+                <p>ESP32-C3 IoT, RISC-V TinyML, custom PC builds &amp; Linux admin.</p>
+              </div>
+            </div>
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">05</span>
+              <div>
+                <h4>IEEE Research &amp; Docs</h4>
+                <p>Two-column IEEE papers, 40-page ML reports &amp; technical decks.</p>
+              </div>
+            </div>
+            <div class="partner-item glass-panel">
+              <span class="mini-badge">06</span>
+              <div>
+                <h4>UI/UX &amp; Club Leadership</h4>
+                <p>Figma/Canva systems &amp; Script Soldiers Club technical coordination.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Setups Showcase -->
+    <section id="setups" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 · 3D VISUAL ARCHITECTURE &amp; SETUPS</span>
+          <h2>Monochrome Black &amp; Silver Engineering Environments</h2>
+        </div>
+        <div id="setups-grid" class="setups-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head head-split">
+          <div>
+            <span class="eyebrow">04 · SELECTED PROJECTS</span>
+            <h2>Systems, Applications &amp; 3D Builds</h2>
+          </div>
+
+          <div class="project-controls">
+            <input id="project-search" class="search-input" type="search" placeholder="Search projects or stack (e.g. Flask, Three.js)..." aria-label="Search projects" />
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by domain">
+              <button class="filter-btn active" data-filter="all" type="button">All</button>
+              <button class="filter-btn" data-filter="ai" type="button">AI / ML &amp; CV</button>
+              <button class="filter-btn" data-filter="fullstack" type="button">Full-Stack</button>
+              <button class="filter-btn" data-filter="security" type="button">Cybersecurity</button>
+              <button class="filter-btn" data-filter="3d" type="button">3D &amp; Creative</button>
+              <button class="filter-btn" data-filter="iot" type="button">IoT &amp; Edge</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 · TECHNICAL CAPABILITIES</span>
+          <h2>Core Stack &amp; Engineering Domains</h2>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Coursework & Hardware Lab -->
+    <section id="hardware" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">06 · COURSEWORK &amp; HARDWARE LAB</span>
+          <h2>Academic Foundations &amp; Systems Engineering</h2>
+        </div>
+
+        <div class="two-col">
+          <article class="glass-panel">
+            <h3>Core Computer Science Coursework</h3>
+            <ul id="coursework-list" class="record-list"></ul>
+          </article>
+
+          <article class="glass-panel">
+            <h3>Hardware Lab, IoT &amp; Systems</h3>
+            <ul id="hardware-list" class="record-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Leadership -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">07 · PUBLICATIONS &amp; LEADERSHIP</span>
+          <h2>IEEE Documentation, Research &amp; Campus Initiatives</h2>
+        </div>
+
+        <div class="two-col">
+          <article class="glass-panel">
+            <h3>Research Papers &amp; Technical Reports</h3>
+            <ul id="research-list" class="record-list"></ul>
+          </article>
+
+          <article class="glass-panel">
+            <h3>Club Leadership, Events &amp; Design</h3>
+            <ul id="leadership-list" class="record-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="glass-panel contact-card">
+          <div>
+            <span class="eyebrow">08 · GET IN TOUCH</span>
+            <h2>Ready for Future Collaborations &amp; Internships</h2>
+            <p class="contact-copy">
+              Available for software engineering internships, AI/ML research collaborations, cybersecurity tooling,
+              and interactive 3D web projects.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <a class="contact-tile" href="https://github.com/yuvxkrishnx" target="_blank" rel="noopener noreferrer">
+              <span class="tile-k">GITHUB</span>
+              <span class="tile-v">github.com/yuvxkrishnx</span>
+            </a>
+            <a class="contact-tile" href="https://www.linkedin.com/in/m-yuvakrishna-148952326" target="_blank" rel="noopener noreferrer">
+              <span class="tile-k">LINKEDIN</span>
+              <span class="tile-v">m-yuvakrishna-148952326</span>
+            </a>
+            <button class="contact-tile copy-btn" type="button" data-copy="+91 8015379114">
+              <span class="tile-k">PHONE (CLICK TO COPY)</span>
+              <span class="tile-v">+91 8015379114</span>
+            </button>
+            <div class="contact-tile static-tile">
+              <span class="tile-k">LOCATION</span>
+              <span class="tile-v">Chennai, India · Peri Institute of Technology</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog glass-panel">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close project details">✕</button>
+      <img id="modal-cover" class="modal-cover" hidden alt="" />
+      <span id="modal-badge" class="eyebrow"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-summary" class="modal-text"></p>
+      <div class="modal-section">
+        <span class="meta-k">ARCHITECTURE</span>
+        <p id="modal-arch" class="modal-text"></p>
+      </div>
+      <div class="modal-section">
+        <span class="meta-k">OUTCOME</span>
+        <p id="modal-impact" class="modal-text"></p>
+      </div>
+      <div id="modal-stack" class="pill-list"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yuvakrishna M · Engineered with a Glossy Black &amp; Metallic Silver 3D System.</span>
+      <span id="copy-toast" class="copy-toast" role="status" aria-live="polite"></span>
+    </div>
+  </footer>
+
+  <script src="portfolio-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
